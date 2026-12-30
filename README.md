@@ -1,8 +1,10 @@
 # Смета закупки
 
-[Скачать калькулятор для компьютера](https://github.com/pelfegor/smeta-zakupki/releases/download/v1.0.0/free.zip) · [Посмотреть разбор без скачивания](https://telegra.ph/Kak-raspredelit-zakaz-upakovki-mezhdu-dvumya-postavshchikami-s-raznymi-porogami-dostavki-12-30)
+**[Открыть калькулятор в браузере](https://pelfegor.github.io/smeta-zakupki/)** · [Скачать ZIP для работы без интернета](https://github.com/pelfegor/smeta-zakupki/releases/download/v1.0.0/free.zip)
 
-Распакуйте free.zip и откройте index.html в современном браузере. В примере «Упаковка» измените порог бесплатной доставки второго поставщика с 3 500 на 3 600 ₽ и пересчитайте заказ. Проверьте, почему этикетки вернулись к первому поставщику. [Как проверить результат](https://github.com/pelfegor/smeta-zakupki/releases/tag/v1.0.0).
+Если страница не открывается или вы работаете с конфиденциальными ценами, распакуйте free.zip и откройте index.html на компьютере.
+
+В примере «Упаковка» измените порог бесплатной доставки второго поставщика с 3 500 на 3 600 ₽ и пересчитайте заказ. Проверьте, почему этикетки вернулись к первому поставщику. [Как проверить результат](https://github.com/pelfegor/smeta-zakupki/releases/tag/v1.0.0). [Посмотреть разбор без скачивания](https://telegra.ph/Kak-raspredelit-zakaz-upakovki-mezhdu-dvumya-postavshchikami-s-raznymi-porogami-dostavki-12-30).
 
 Как распределить заказ между двумя поставщиками, если у каждого своя фасовка, минимальная сумма и доставка? Введите до четырёх товаров. Калькулятор покажет стоимость всего заказа, число полных упаковок, излишки и разбивку по поставщикам.
 
