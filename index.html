@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; img-src data:">
+<title>Смета закупки · Сравнение поставщиков с доставкой</title>
+<meta name="description" content="Распределите закупку между поставщиками с учётом целых упаковок, минимального заказа и порога бесплатной доставки. Калькулятор считает в браузере.">
+<style>*{box-sizing:border-box}html{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#192f32;background:#f2f6f6;scroll-padding:1rem}
+body{margin:0}h1,h2,h3,p{margin:0}p+p{margin-top:.8rem}.wrap{width:min(1150px,94%);margin:auto}header{background:white;border-bottom:1px solid #dce6e7}.bar,.brand,.toolbar,.actions,.sectionhead,.intro,footer,.metric,.cost,.importgrid{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar,.intro,.sectionhead,.actions,footer,.cost{justify-content:space-between}.bar{padding:18px 0}.brand{font-weight:750;font-size:1.15rem;letter-spacing:-.6px;color:#054f45;gap:8px}a{color:#075e51;text-underline-offset:4px}h1{font-size:clamp(1.85rem,4.2vw,3.1rem);letter-spacing:-.044em;line-height:1.06;margin-bottom:10px}h2{font-size:1.35rem;letter-spacing:-.035em;line-height:1.3}h3{font-size:1.08rem;overflow-wrap:anywhere}.intro{padding:34px 0 24px}.privacy{border-left:3px solid #48a692;padding-left:14px;max-width:245px;color:#375656;font-size:.94rem}.intro p,.note,.sectionhead span,footer,.line{color:#4a6167}.intro p{max-width:720px}.toolbar{gap:8px;margin-bottom:14px}.toolbar label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button,input,select,textarea{font:inherit;color:inherit;background:#fff;border:1px solid #b8cacb;border-radius:7px;padding:9px 11px;max-width:100%;min-width:0}input,textarea{width:100%}button,select{cursor:pointer}select{appearance:none;background-image:linear-gradient(45deg, transparent 50%, #315758 50%),linear-gradient(135deg, #315758 50%, transparent 50%);background-position:right 16px center,right 10px center;background-size:6px 6px;background-repeat:no-repeat;padding-right:32px}button{font-weight:600;line-height:1.4}button:disabled{opacity:.55;cursor:default}button:not(:disabled):hover{background-color:#e2eeeb}.primary{font-size:1.04rem;background:#066253;color:white;border-color:#066253;padding:12px 21px}.primary:not(:disabled):hover{background:#014d40}input:focus,button:focus-visible,select:focus,textarea:focus,summary:focus-visible,a:focus-visible,.scroller:focus-visible{outline:3px solid #2372be;outline-offset:1px}.notice,#error{font-size:.95rem;background:#e3efed;border-radius:8px;padding:11px 15px;color:#25534f}#error,.warn{background:#fff2de;color:#834221}#error{margin:16px 0;border:1px solid #e3b677}section,details,.report{background:white;border:1px solid #d9e5e4;border-radius:15px;padding:22px;margin-top:16px}.sectionhead{margin-bottom:14px}.note,.sectionhead span,footer,.line{font-size:.93rem}#shops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:14px;margin-bottom:11px}.shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#f2f6f7;border-radius:10px;padding:13px;border-top:3px solid #287c70}.shop:nth-child(2){border-color:#5277bd}.shop:nth-child(3){border-color:#bd7928}.shop label{font-size:.89rem;line-height:1.3;align-self:end;color:#3a5659}.shop input{margin-top:6px;font-size:1rem;color:#152e30}.shop label:first-child{grid-column:1/-1}.shop label:first-child input{font-weight:650}.scroller{overflow:auto;margin:12px 0 16px;padding:4px 3px;scrollbar-width:thin}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}th,td{padding:9px 8px;border-bottom:1px solid #dce6e6}th{color:#385655;font-size:.88rem;font-weight:600;vertical-align:bottom;overflow-wrap:anywhere}th[colspan]{background:#ecf4f3;text-align:center;max-width:220px}th[colspan]:nth-of-type(4){background:#eef3ff}th[colspan]:nth-of-type(5){background:#faf1df}#grid td{padding:5px 4px}#grid td input{min-width:78px;text-align:right;padding:10px 7px;font-variant-numeric:tabular-nums}#grid td:first-child input{min-width:140px;text-align:left}#grid td:first-child{width:21%}#grid td:nth-child(2){width:10%}#grid td:last-child{width:46px}.del{border:0;color:#8f4334;font-size:1.3rem;padding:5px 12px}#result:focus{outline:0}.hero{background:#063f3b;color:white;padding:25px;border-radius:14px;margin-top:18px}.metric{align-items:stretch;gap:22px}.metric>div{flex:1;min-width:190px}.hero b{display:block;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.3;letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-top:6px}.hero p{color:#cfede4;margin:16px 0 0;border-top:1px solid #46716b;padding-top:12px}.hero .gain{color:#acf0c8}.line,.cost{padding:8px 0;overflow-wrap:anywhere}.cost{border-bottom:1px solid #dce6e6}.cost strong{white-space:nowrap}.cost span{min-width:0}.report table{min-width:595px}.report td{overflow-wrap:anywhere;max-width:220px}.report td:last-child,.report th:last-child{text-align:right}.bill{border-top:1px solid #bfd6d3;padding-top:1rem;margin-top:1rem}.bill .note{margin:6px 0}summary{cursor:pointer;font-weight:650;color:#075e51}details p{margin-top:12px}footer{padding:22px 0 38px}.importgrid{align-items:flex-start;margin:14px 0}.importgrid label{flex:1;min-width:min(220px,100%)}textarea{font:14px/1.45 ui-monospace,monospace;resize:vertical;white-space:pre;min-height:135px;margin:6px 0}
+@media(max-width:670px){.intro{padding:23px 0 17px}section,details,.report,.hero{padding:15px}.bar{font-size:.9rem}.brand{font-size:1rem}.shop{gap:5px;padding:10px}.shop label{font-size:.875rem}.shop input{padding:9px 6px}.toolbar{font-size:.94rem}.toolbar button{flex-grow:1}.privacy{max-width:100%}.metric{gap:14px}button{padding:10px}.primary{padding:12px 13px}.actions{gap:7px}.bar{gap:6px}.scroller{margin-left:-7px;margin-right:-7px}h2{font-size:1.22rem}}
+@media print{html,body{background:white;color:#111}.toolbar,header,#workspace,details,.intro,#hint,button,footer{display:none}.hero,.hero p,.hero .gain,.report{background:white;color:#111;padding:8px;border:0}.bill{break-inside:avoid}.scroller{overflow:visible}.report table{min-width:0;font-size:10pt}.wrap{width:100%}.metric>div{min-width:140px}.hero b{font-size:1.4rem}}
+.notice a{display:inline-block;margin-left:7px;font-weight:650}
+.notice a:focus-visible{outline:3px solid #2372be}#result:empty{display:none}.scroller:focus{outline-offset:1px}.warn:not(:empty){padding:10px;border-radius:6px;margin-bottom:10px}
+@media(max-width:850px){#grid th, #grid td{font-size:.9rem}.scroller{padding-bottom:8px}#grid th:first-child,#grid td:first-child{position:sticky;left:0;background:white;box-shadow:1px 0 #ccdada;z-index:1}#grid td:first-child input{min-width:104px;max-width:122px}#grid td input{min-width:76px}.notice a{margin:3px 0 0;display:block}}
+</style>
+<header><div class="wrap bar"><div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="#056454" stroke-width="2.6" stroke-linejoin="round"><path d="M18 2 33 10.5V26L18 34 3 26V10.5Z"/><path d="m3 10.5 15 8 15-8M18 19v15M11 6l15 8v6"/></svg>Смета закупки</div><a href="#rules">Как считаем</a></div></header>
+<main class="wrap">
+<div class="intro"><div><h1>У кого заказать дешевле?</h1>
+<p id="sub"></p></div><div class="privacy"><strong>Всё на устройстве</strong><br>Расчёт не отправляет ваши цены в сеть.</div></div>
+<div class="toolbar"><label>Пример <select aria-label="Выбор примера" id="examples"></select></label>
+<button type="button" id="example">Загрузить пример</button><button type="button" id="empty">Новая смета</button></div>
+<aside id="hint" class="notice">Сейчас показаны учебные данные. Измените значения или начните новую смету.</aside>
+
+<div id="workspace">
+<section><div class="sectionhead"><h2>Условия поставщиков</h2><span>Суммы в рублях</span></div>
+<div id="shops"></div>
+<p class="note">Минимум и порог считаются по товарам до доставки. Пусто или 0 означает, что условия нет.</p></section>
+<section><div class="sectionhead"><h2>Что закупить</h2><span id="counter"></span></div>
+<p class="note">Цена за целую упаковку. Для штучного товара поставьте 1 или оставьте фасовку пустой. Пропустите обе ячейки, если товара нет.</p>
+<div class="scroller" tabindex="0" role="region" aria-label="Ввод товаров, прокрутка по горизонтали"><table id="grid"></table></div>
+<div class="actions"><button id="add">+ Позиция</button><button class="primary" id="calc">Рассчитать заказ</button></div>
+</section>
+</div>
+<div role="alert" id="error" tabindex="-1" hidden></div>
+<div id="result" tabindex="-1" aria-live="polite"></div>
+<details id="rules"><summary>Как считаем и что важно проверить</summary>
+<p>Одна строка уходит целиком одному поставщику. Округляем вверх до минимального целого числа упаковок. Дополнительные упаковки для достижения порога не докупаем. Нельзя делить одну позицию или заказывать только часть списка.</p>
+<p>Доставку добавляем один раз по каждому используемому поставщику. При достижении порога она бесплатна. Заказы ниже минимальной суммы исключаем. Цель — наименьшая полная стоимость. При равных суммах показан один из подходящих планов.</p>
+<p id="limits"></p>
+<p>Используйте одинаковую валюту, единицы, характеристики товара и условия по НДС. Цены от 0,01 до 1 000 000 ₽, количества и фасовки от 1 до 100 000 целых штук. Названия до 64 знаков. Остатки, срок, скидки, стоимость излишков и условия оплаты проверяйте отдельно. Это расчёт, заказы не отправляются.</p>
+<p>Данные живут в открытой вкладке. Перезагрузка вернёт пример. Для печати выберите «Сохранить в PDF» в диалоге печати браузера. В общем отчёте видны цены разных поставщиков.</p>
+</details>
+<footer>Смета закупки · Открытый калькулятор · 1.0.0 <span><a rel="noreferrer" href="https://github.com/pelfegor/smeta-zakupki/issues">Сообщить об ошибке без личных данных</a></span></footer>
+</main>
+<script>"use strict";
+
+// Money is integer kopecks. Prices are for a whole pack.
+'use strict';
+function money(raw, optional=false) {
+  const s=String(raw).trim();
+  if (!s && optional) return 0;
+  if (!/^(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[.,]\d{1,2})?$/.test(s)) throw Error('Укажите рубли и до двух знаков копеек, без знака валюты.');
+  const [whole,frac='']=s.replace(/\s/g,'').split(/[.,]/);
+  const v=Number(whole)*100+Number(frac.padEnd(2,'0'));
+  if (v>100000000 || (!optional && !v)) throw Error('Сумма до 1 000 000 ₽. Цена должна быть больше нуля.');
+  return v;
+}
+function units(raw) {
+  const s=String(raw).trim();
+  if(!/^\d+$/.test(s)||Number(s)<1||Number(s)>100000) throw Error('Нужно целое число от 1 до 100 000.');
+  return Number(s);
+}
+function label(raw) {
+  const s=String(raw).trim();
+  if(!s||s.length>64||/[\x00-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/.test(s)) throw Error('Укажите от 1 до 64 видимых знаков в одну строку.');
+  return s;
+}
+function at(place,fn) {
+  try { return fn(); } catch (e) { throw Error(place+' · '+e.message); }
+}
+function cellMoney(raw,optional=false){
+  if(/\s/.test(String(raw).trim()))throw Error('Для одной ячейки введите сумму без пробелов, например 1200,50.');
+  return money(raw,optional);
+}
+function readModel(vendors,rows) {
+  const names=new Set(), ids=new Set();
+  const shops=vendors.map(([name,fee,min,free],i)=>at('Поставщик '+(i+1),()=>{
+    const n=label(name);
+    if (names.has(n.toLowerCase())) throw Error('Названия должны различаться.');
+    names.add(n.toLowerCase());
+    return {name:n,fee:cellMoney(fee,true),min:cellMoney(min,true),free:cellMoney(free,true)};
+  }));
+  if(!rows.length) throw Error('Добавьте хотя бы одну позицию.');
+  const items=rows.map(([key,q,...pairs],i)=>at('Строка '+(i+1),()=>{
+    const id=label(key), qty=units(q);
+    if(ids.has(id)) throw Error('Повтор артикула «'+id+'». Сложите потребность в одной строке.');
+    ids.add(id);
+    const offers=shops.map((shop,j)=>at(shop.name,()=>{
+      const price=String(pairs[2*j]??'').trim(),size=String(pairs[2*j+1]??'').trim();
+      if(!price){
+        if(size && size!=='1') throw Error('Указана фасовка без цены.');
+        return null;
+      }
+      const pack=units(size||1), cost=cellMoney(price), count=Math.ceil(qty/pack);
+      return {price:cost,pack,count,total:count*cost,extra:count*pack-qty};
+    }));
+    if(!offers.some(Boolean)) throw Error('Нет цены ни у одного поставщика.');
+    return {id,qty,offers};
+  }));
+  return {shops,items};
+}
+function optimize({shops,items},maxVariants=1048576) {
+  const n=shops.length, choices=items.map(({offers})=>offers.flatMap((v,j)=>v?[j]:[]).sort((a,b)=>offers[a].total-offers[b].total||offers[a].extra-offers[b].extra));
+  const fee=(s,sum)=>sum===0||(s.free>0 && sum>=s.free)?0:s.fee;
+  const sums=Array(n).fill(0), assignment=Array(items.length).fill(0);
+  let best=null;
+  function score(totals,route,extra) {
+    let total=0,used=0;
+    const lacks=[];
+    for(let j=0;j<n;j++){
+      const v=totals[j],s=shops[j];
+      if(!v)continue;
+      if(v<s.min) lacks.push({j,amount:s.min-v});
+      total+=v+fee(s,v);used++;
+    }
+    if(!lacks.length&&(!best||total<best.total||(total===best.total&&(used<best.used||(used===best.used&&extra<best.extra))))) {
+      best={total,used,extra,route:route.slice(),sums:totals.slice(),fees:shops.map((s,j)=>fee(s,totals[j]))};
+    }
+    return {total,lacks,valid:!lacks.length};
+  }
+  function assess(route){
+    if(route.some(j=>j===undefined))return null;
+    const totals=Array(n).fill(0);
+    let extra=0;
+    route.forEach((j,i)=>{const o=items[i].offers[j];totals[j]+=o.total;extra+=o.extra;});
+    return score(totals,route,extra);
+  }
+  const singles=shops.map((_,j)=>assess(choices.map(c=>c.find(x=>x===j))));
+  const greedy=assess(choices.map(c=>c[0]));
+  const limits=shops.some(s=>s.min||(s.free&&s.fee));
+  const varying=[];
+  let variants=1,fixedExtra=0;
+  choices.forEach((c,i)=>{
+    if(c.length>1){varying.push(i);variants*=c.length;}
+    else{
+      const j=c[0],o=items[i].offers[j]; assignment[i]=j; sums[j]+=o.total;fixedExtra+=o.extra;
+    }
+  });
+  if(limits) {
+    if(variants>maxVariants)throw Error('С порогами получилось более 1 048 576 сочетаний. Оставьте до 12 строк с тремя ценами или до 20 с двумя. Без порогов допускается до 200 строк. Расчёт не выполнен.');
+    function visit(k,extra){
+      if(k===varying.length){score(sums,assignment,extra);return;}
+      const i=varying[k];
+      for(const j of choices[i]){
+        const o=items[i].offers[j];
+        assignment[i]=j;sums[j]+=o.total;visit(k+1,extra+o.extra);sums[j]-=o.total;
+      }
+    }
+    visit(0,fixedExtra);
+  } else {
+    // With nonnegative fixed shipping and no thresholds, one cheapest route
+    // per allowed subset suffices to attain the minimum monetary cost.
+    for(let mask=1;mask<2**n;mask++)assess(choices.map(c=>c.find(j=>(mask&(1<<j)))));
+  }
+  return {best,singles,greedy,limits,variants};
+}
+if(typeof module!=='undefined')module.exports={at,money,units,label,readModel,optimize};
+
+const sampleData=[{"name":"Упаковка","vendors":[["Маяк","650","2500","3000"],["Бумага","800","2000","3500"]],"rows":[["Коробка S","120","750","30","920","20"],["Скотч","14","900","6","930","12"],["Этикетка","300","200","100","330","200"],["Пакет","200","490","50","495","100"]]},{"name":"Одна доставка","vendors":[["Риф","550","",""],["Волна","600","",""]],"rows":[["Блокнот","25","360","5","420","5"],["Папка","40","210","10","190","10"],["Карандаш","8","120","10","90","5"]]},{"name":"Не хватает до минимума","vendors":[["Риф","300","3000",""],["Волна","100","2000",""]],"rows":[["001","4","250","2","",""],["010","5","","","170","1"]]}];
+
+const $=id=>document.getElementById(id);
+const cap=4, numShops=2;
+const rub=v=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',minimumFractionDigits:v%100?2:0}).format(v/100);
+function el(name,text,cls){ const e=document.createElement(name);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e; }
+function btn(text,fn,cls){const b=el('button',text,cls);b.type='button';b.onclick=fn;return b;}
+function field(value,caption,numeric){
+ const f=el('input');f.value=value;f.autocomplete='off';f.spellcheck=false;f.setAttribute('aria-label',caption);
+ if(numeric)f.inputMode='decimal';
+ return f;
+}
+function readData(){
+ const values=e=>Array.from(e.querySelectorAll('input'),i=>i.value);
+ return {vendors:Array.from($('shops').children,values), rows:Array.from($('grid').tBodies[0].rows,values)};
+}
+let dirty=false;
+function staged(){return Array.from(document.querySelectorAll('#paste textarea')).some(f=>f.value.trim());}
+function clearStaged(){document.querySelectorAll('#paste textarea').forEach(f=>f.value='');if($('importFail'))$('importFail').textContent='';}
+function checkStaged(){if(staged())throw Error('Есть ещё не перенесённые прайсы. Выберите «Сопоставить товары» или «Очистить поля вставки» в разделе импорта.');}
+
+function invalidate(){dirty=true;$('result').replaceChildren();$('error').hidden=true;$('hint').textContent='Данные изменены. Нажмите «Рассчитать заказ», чтобы обновить итог.';}
+function fail(e){
+ const box=$('error');box.textContent=e.message;box.hidden=false;box.focus();box.scrollIntoView({block:'center'});
+}
+function resetWarning(){return !(dirty||staged())||confirm('Заменить текущие данные? Несохранённые изменения будут потеряны.');}
+function syncHeaders(){
+ const shops=readData().vendors;
+ shops.forEach(([name],j)=>{$('col'+j).textContent=name.trim()||'Поставщик '+(j+1);});
+ Array.from($('grid').tBodies[0].rows).forEach((tr,i)=>{
+   const captions=['Артикул','Нужно, шт.',...shops.flatMap(([name],j)=>[(name||j+1)+' цена упаковки',(name||j+1)+' штук в упаковке'])];
+   tr.querySelectorAll('input').forEach((f,k)=>f.setAttribute('aria-label','Строка '+(i+1)+', '+captions[k]));
+   tr.querySelector('button').setAttribute('aria-label','Удалить строку '+(i+1));
+ });
+ countRows();
+}
+function countRows(){
+ const n=$('grid').tBodies[0].rows.length;
+ $('counter').textContent=n+' из '+cap+' строк';$('add').disabled=n>=cap;
+}
+function appendRow(row=[]){
+ const tb=$('grid').tBodies[0];
+ if(tb.rows.length>=cap)return;
+ const tr=tb.insertRow();
+ for(let j=0;j<2+numShops*2;j++)tr.insertCell().append(field(row[j]??'','',j!==0));
+ tr.insertCell().append(btn('×',()=>{tr.remove();invalidate();syncHeaders();$('add').focus();},'del'));
+ return tr;
+}
+function loadData({vendors,rows}){
+ clearStaged();
+ $('shops').replaceChildren();const grid=$('grid');grid.replaceChildren();
+ const top=grid.createTHead().insertRow(),low=grid.tHead.insertRow();
+ for(const col of ['Артикул / товар','Нужно, шт.']){const h=el('th',col);h.rowSpan=2;top.append(h);}
+ vendors.slice(0,numShops).forEach((fields,i)=>{
+   const block=el('div',null,'shop');
+   fields.forEach((v,k)=>{
+    const label=['Поставщик '+(i+1),'Доставка, ₽','Минимум, ₽','Бесплатно от, ₽'][k];
+    const l=el('label',label);const f=field(v,'Поставщик '+(i+1)+', '+label,k!==0);
+    if(k===0)f.addEventListener('input',syncHeaders);else f.placeholder='0';
+    l.append(f);block.append(l);
+   });
+   $('shops').append(block);
+   const h=el('th');h.colSpan=2;h.id='col'+i;top.append(h);
+   low.append(el('th','Цена, ₽'),el('th','Шт. в уп.'));
+ });
+ const last=el('th','');last.rowSpan=2;top.append(last);
+ grid.createTBody();rows.forEach(appendRow);invalidate();syncHeaders();
+}
+function example(){
+ loadData(sampleData[$('examples').selectedIndex]);dirty=false;
+ $('hint').textContent='Учебный пример «'+sampleData[$('examples').selectedIndex].name+'». Можно заменить данные своими.';
+ calculate(false);
+}
+function explanation(check,shops){
+ return !check?'Не все позиции есть':check.valid?rub(check.total):'Не хватает до минимума — '+check.lacks.map(({j,amount})=>shops[j].name+' '+rub(amount)).join(', ');
+}
+function draw(model,report){
+ const {shops,items}=model,{best,singles,greedy}=report;
+ const out=$('result');out.replaceChildren();
+ const valid=singles.filter(x=>x?.valid).map(x=>x.total);
+ const mono=valid.length?Math.min(...valid):null;
+ const hero=el('div',null,'hero'),compare=el('div',null,'report');
+ compare.append(el('h2','С чем сравниваем'));
+ for(const [j,c] of [...singles,greedy].entries()){
+  const row=el('div',null,'cost');
+  row.append(el('span',j===shops.length?'Дешевле по каждой строке':'Всё у «'+shops[j].name+'»'),el(c?.valid?'strong':'span',explanation(c,shops)));
+  compare.append(row);
+ }
+ compare.append(el('p','Для построчного варианта сначала берём самые дешёвые целые упаковки, затем считаем доставку и проверяем минимум. При равной цене — меньше лишних штук, затем первый в списке.','line'));
+ if(!best){out.append(el('div','Невозможно собрать заказ. Проверьте цены, минимальные суммы и доступность позиций. Суммы недобора ниже относятся к отдельным вариантам.','report warn'),compare);return;}
+ const metrics=el('div',null,'metric');
+ for(const [t,v] of [['Весь заказ с доставкой',best.total],['Экономия к одному поставщику',mono===null?null:mono-best.total],['Экономия к выбору по строкам',greedy.valid?greedy.total-best.total:null]]){
+   const m=el('div',t);m.append(el('b',v==null?'Нет базы':rub(v),t.startsWith('Эк')?'gain':''));metrics.append(m);
+ }
+ hero.append(metrics,el('p','Товары '+rub(best.sums.reduce((a,b)=>a+b,0))+'  ·  Доставка '+rub(best.fees.reduce((a,b)=>a+b,0))+'  ·  Поставщиков '+best.used+'  ·  Сверх потребности '+best.extra+' шт.'));
+ out.append(hero);
+ const bills=el('div',null,'report'),title=el('div',null,'sectionhead');
+ title.append(el('h2','План закупки'),btn('Печать отчёта',()=>window.print()));bills.append(title);
+ shops.forEach((s,j)=>{
+  if(!best.sums[j])return;
+  const bill=el('div',null,'bill'),rows=[];
+  bill.append(el('h3',s.name+' · '+rub(best.sums[j]+best.fees[j])));
+  let desc='Товары '+rub(best.sums[j])+' · Доставка '+rub(best.fees[j]);
+  if(s.fee && s.free && best.sums[j]>=s.free)desc+=' · Достигнут порог '+rub(s.free);
+  bill.append(el('p',desc,'note'));
+  const wrap=el('div',null,'scroller'),t=el('table');wrap.tabIndex=0;
+  t.setAttribute('aria-label','Заказ — '+s.name);const h=t.createTHead().insertRow();
+  for(const str of ['Товар','Нужно','Уп. × шт.','Итого шт.','Лишние','Цена уп.','Сумма'])h.append(el('th',str));
+  const b=t.createTBody();
+  items.forEach((it,i)=>{
+   if(best.route[i]!==j)return;
+   const o=it.offers[j],tr=b.insertRow();rows.push({it,o});
+   for(const v of [it.id,it.qty,o.count+' × '+o.pack,o.count*o.pack,o.extra,rub(o.price),rub(o.total)])tr.insertCell().textContent=v;
+  });
+  wrap.append(t);bill.append(wrap);
+
+  bills.append(bill);
+ });
+ out.append(bills,compare);
+}
+function calculate(move=true){
+ $('result').replaceChildren();$('error').hidden=true;
+ try {
+  checkStaged();const d=readData(),m=readModel(d.vendors,d.rows);draw(m,optimize(m));
+  if(dirty)$('hint').textContent='Перед заказом сверьте цены и наличие.';
+  const go=el('a',m&&$('result').querySelector('.metric b')?'К расчёту на '+$('result').querySelector('.metric b').textContent:'К проверке минимумов');
+  go.href='#result';$('hint').querySelector('a')?.remove();$('hint').append(go);
+  if(move){$('result').focus({preventScroll:true});$('result').scrollIntoView({block:'start'});}
+ }catch(e){fail(e);}
+}
+$('workspace').addEventListener('input',invalidate);
+$('example').onclick=()=>{if(resetWarning())example();};
+$('empty').onclick=()=>{if(resetWarning()){loadData({vendors:Array.from({length:numShops},(_,i)=>['Поставщик '+(i+1),'','','']),rows:[[]]});$('grid').querySelector('input').focus();}};
+$('add').onclick=()=>{const row=appendRow();invalidate();syncHeaders();row?.querySelector('input').focus();};
+$('calc').onclick=()=>calculate();
+sampleData.forEach(s=>$('examples').append(el('option',s.name)));
+$('sub').textContent='Сравните '+('двух поставщиков')+' с учётом доставки, фасовки и минимальной суммы заказа. Цена указывается за упаковку.';
+$('limits').textContent='До четырёх позиций для двух поставщиков. Полученная разница относится только к введённым данным.';
+example();
+// Catch a pasted Excel range before a browser can flatten it into one price.
+function protectCell(event){
+ const f=event.target;
+ if(f.tagName!=='INPUT')return;
+ const clip=event.clipboardData||event.dataTransfer;
+ const raw=clip?clip.getData('text/plain'):event.data;
+ if(event.type==='drop'||(raw&&/[\r\n\t]/.test(raw.replace(/\r?\n$/,'')))){
+  event.preventDefault();invalidate();
+  fail(Error('Для этой ячейки нужно одно значение.'+('')));
+ }
+}
+for(const type of ['paste','beforeinput','drop'])$('workspace').addEventListener(type,protectCell,true);
+
+</script>
+</html>
