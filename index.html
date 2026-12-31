@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <meta charset="utf-8">
+<meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
@@ -14,6 +15,13 @@ body{margin:0}h1,h2,h3,p{margin:0}p+p{margin-top:.8rem}.wrap{width:min(1150px,94
 .notice a{display:inline-block;margin-left:7px;font-weight:650}
 .notice a:focus-visible{outline:3px solid #2372be}#result:empty{display:none}.scroller:focus{outline-offset:1px}.warn:not(:empty){padding:10px;border-radius:6px;margin-bottom:10px}
 @media(max-width:850px){#grid th, #grid td{font-size:.9rem}.scroller{padding-bottom:8px}#grid th:first-child,#grid td:first-child{position:sticky;left:0;background:white;box-shadow:1px 0 #ccdada;z-index:1}#grid td:first-child input{min-width:104px;max-width:122px}#grid td input{min-width:76px}.notice a{margin:3px 0 0;display:block}}
+
+.feedback{padding:0 16px;border-color:#c6dfd9;background:#f6fcfa}
+.feedback summary{padding:13px 0;line-height:1.4}
+.feedback p{max-width:76ch;margin:0 0 10px}
+.feedback a{display:inline-block;font-weight:650;line-height:1.5;padding:9px 0 14px}
+.feedback span{font-weight:400;white-space:nowrap}
+@media print{.feedback{display:none}}
 </style>
 <header><div class="wrap bar"><div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="#056454" stroke-width="2.6" stroke-linejoin="round"><path d="M18 2 33 10.5V26L18 34 3 26V10.5Z"/><path d="m3 10.5 15 8 15-8M18 19v15M11 6l15 8v6"/></svg>Смета закупки</div><a href="#rules">Как считаем</a></div></header>
 <main class="wrap">
@@ -42,7 +50,16 @@ body{margin:0}h1,h2,h3,p{margin:0}p+p{margin-top:.8rem}.wrap{width:min(1150px,94
 <p>Используйте одинаковую валюту, единицы, характеристики товара и условия по НДС. Цены от 0,01 до 1 000 000 ₽, количества и фасовки от 1 до 100 000 целых штук. Названия до 64 знаков. Остатки, срок, скидки, стоимость излишков и условия оплаты проверяйте отдельно. Это расчёт, заказы не отправляются.</p>
 <p>Данные живут в открытой вкладке. Перезагрузка вернёт пример. Для печати выберите «Сохранить в PDF» в диалоге печати браузера. В общем отчёте видны цены разных поставщиков.</p>
 </details>
-<footer>Смета закупки · Открытый калькулятор · 1.0.0 <span><a rel="noreferrer" href="https://github.com/pelfegor/smeta-zakupki/issues">Сообщить об ошибке без личных данных</a></span></footer>
+<template id="feedback-template">
+<details class="feedback">
+<summary>Оставить отзыв о расчёте или предложить сценарий с третьим прайсом</summary>
+<p>Если хотите, назовите учебный пример и расскажите, как изменился выбор поставщика после пересчёта. Нужен третий прайс? Опишите, что хотите сравнить.</p>
+<p><strong>Пишите только о вымышленном примере.</strong> Не добавляйте реальные цены, названия компаний, контакты и файлы.</p>
+<p>Для публикации нужен вход в GitHub. Текст и имя профиля будут видны всем. Смета не передаётся. Оставьте эту вкладку открытой без перезагрузки.</p>
+<a href="https://github.com/pelfegor/smeta-zakupki/issues/new" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Написать в GitHub Issues <span>(в новой вкладке)</span></a>
+</details>
+</template>
+<footer>Смета закупки · Открытый калькулятор · 1.0.0 <span><a target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" href="https://github.com/pelfegor/smeta-zakupki/issues">Сообщить об ошибке без личных данных</a></span></footer>
 </main>
 <script>"use strict";
 
@@ -247,13 +264,13 @@ function draw(model,report){
   compare.append(row);
  }
  compare.append(el('p','Для построчного варианта сначала берём самые дешёвые целые упаковки, затем считаем доставку и проверяем минимум. При равной цене — меньше лишних штук, затем первый в списке.','line'));
- if(!best){out.append(el('div','Невозможно собрать заказ. Проверьте цены, минимальные суммы и доступность позиций. Суммы недобора ниже относятся к отдельным вариантам.','report warn'),compare);return;}
+ if(!best){out.append(el('div','Невозможно собрать заказ. Проверьте цены, минимальные суммы и доступность позиций. Суммы недобора ниже относятся к отдельным вариантам.','report warn'),compare,$('feedback-template').content.cloneNode(true));return;}
  const metrics=el('div',null,'metric');
  for(const [t,v] of [['Весь заказ с доставкой',best.total],['Экономия к одному поставщику',mono===null?null:mono-best.total],['Экономия к выбору по строкам',greedy.valid?greedy.total-best.total:null]]){
    const m=el('div',t);m.append(el('b',v==null?'Нет базы':rub(v),t.startsWith('Эк')?'gain':''));metrics.append(m);
  }
  hero.append(metrics,el('p','Товары '+rub(best.sums.reduce((a,b)=>a+b,0))+'  ·  Доставка '+rub(best.fees.reduce((a,b)=>a+b,0))+'  ·  Поставщиков '+best.used+'  ·  Сверх потребности '+best.extra+' шт.'));
- out.append(hero);
+ out.append(hero, $('feedback-template').content.cloneNode(true));
  const bills=el('div',null,'report'),title=el('div',null,'sectionhead');
  title.append(el('h2','План закупки'),btn('Печать отчёта',()=>window.print()));bills.append(title);
  shops.forEach((s,j)=>{
