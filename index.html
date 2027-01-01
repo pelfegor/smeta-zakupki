@@ -22,11 +22,25 @@ body{margin:0}h1,h2,h3,p{margin:0}p+p{margin-top:.8rem}.wrap{width:min(1150px,94
 .feedback a{display:inline-block;font-weight:650;line-height:1.5;padding:9px 0 14px}
 .feedback span{font-weight:400;white-space:nowrap}
 @media print{.feedback{display:none}}
+.labels-entry{margin:0 0 18px}
+.labels-entry a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 12px;border:1px solid #bedad4;border-radius:10px;background:#f8fffc;padding:11px 15px;line-height:1.4;text-decoration:none}
+.labels-entry a:hover{background:#e6f5ee}
+.labels-entry span{font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.labels-entry small{font-size:.91rem;color:#425d5b}
+@media(max-width:980px){.labels-entry a{grid-template-columns:auto 1fr;gap:6px 10px;padding:11px 12px}.labels-entry svg{align-self:start}.labels-entry small{grid-column:2}}
+@media print{.labels-entry{display:none}}
 </style>
 <header><div class="wrap bar"><div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="#056454" stroke-width="2.6" stroke-linejoin="round"><path d="M18 2 33 10.5V26L18 34 3 26V10.5Z"/><path d="m3 10.5 15 8 15-8M18 19v15M11 6l15 8v6"/></svg>Смета закупки</div><a href="#rules">Как считаем</a></div></header>
 <main class="wrap">
 <div class="intro"><div><h1>У кого заказать дешевле?</h1>
 <p id="sub"></p></div><div class="privacy"><strong>Всё на устройстве</strong><br>Расчёт не отправляет ваши цены в сеть.</div></div>
+<nav class="labels-entry" aria-label="Другой калькулятор">
+<a href="https://pelfegor.github.io/smeta-zakupki/etiketki/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.5"/></svg>
+<span>Рассчитать число рулонов и цену за 1 000 термоэтикеток с доставкой</span>
+<small>В новой вкладке · Смета останется здесь</small>
+</a>
+</nav>
 <div class="toolbar"><label>Пример <select aria-label="Выбор примера" id="examples"></select></label>
 <button type="button" id="example">Загрузить пример</button><button type="button" id="empty">Новая смета</button></div>
 <aside id="hint" class="notice">Сейчас показаны учебные данные. Измените значения или начните новую смету.</aside>
